@@ -14,6 +14,9 @@ if( (LS.template == "category" || LS.template == "home" ) && window.location.sea
           console.log(data);
           var description = data.data.html_content ; // Assuming the API returns an object with a 'description' property
 
+          if( document.querySelector(".category-description") ) {
+            document.querySelector(".category-description").remove();
+          }
           var div = document.createElement("div");
           div.classList.add("category-description");
 
@@ -33,8 +36,8 @@ if( (LS.template == "category" || LS.template == "home" ) && window.location.sea
     var faqContainer = document.querySelector(".category-body");
     if( LS.template == "home" ) {
       appmvl_faq_json = "https://appfaq.mvlco.com.br/api/public/faqs/"+store_id+"/homepage";
-      var lastContainer = document.querySelectorAll('[data-store^="home-products"]').length-1;
-      faqContainer = document.querySelectorAll('[data-store^="home-products"]')[lastContainer];
+      var lastContainer = document.querySelectorAll('[data-store="home-welcome-message"]').length-1;
+      faqContainer = document.querySelectorAll('[data-store="home-welcome-message"]')[lastContainer];
       console.log("FAQ appmvl_faq_json:", appmvl_faq_json);
       console.log("FAQ container:", faqContainer);
     }
@@ -61,6 +64,9 @@ if( (LS.template == "category" || LS.template == "home" ) && window.location.sea
           </li>
         `).join("");
 
+        if( document.querySelector(".faq-accordion") ) {
+          document.querySelector(".faq-accordion").remove();
+        }
         const div = document.createElement("div");
         div.classList.add("faq-accordion");
 
